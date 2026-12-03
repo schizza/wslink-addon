@@ -40,6 +40,12 @@ http {
 
         proxy_buffering off;
 
+        # Stations close the connection right after sending the request,
+        # without waiting for the response. Without this nginx drops the
+        # request (499) whenever the client FIN arrives before the upstream
+        # connection is established.
+        proxy_ignore_client_abort on;
+
         location / {
             return 400 "Unsupported path.";
         }
