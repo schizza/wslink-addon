@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.0.10
+
+- Fix station uploads being silently dropped with nginx status 499
+  ([#22](https://github.com/schizza/wslink-addon/issues/22)).
+  Some stations close the connection right after sending the request,
+  without waiting for the response.
+  nginx then aborted the request whenever the client FIN arrived before
+  the upstream connection to Home Assistant was established, so the data
+  never reached Home Assistant and entities stopped updating for long
+  periods.
+- Add `proxy_ignore_client_abort on` so the request is always delivered
+  to Home Assistant even if the station has already disconnected.
+
+Thanks to [@martinwoolf](https://github.com/martinwoolf) for the
+diagnosis and the fix proposal.
+
 ## 0.0.9
 
 - Make real client IP forwarding optional through `forward_real_ip`.
