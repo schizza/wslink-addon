@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.0.11
+
+- Accept stations that only offer plain RSA key exchange cipher suites
+  ([SWS-12500-custom-component#114](https://github.com/schizza/SWS-12500-custom-component/issues/114)).
+  Some stations, for example the Bresser 7003700, offer only
+  `TLS_RSA_WITH_AES_*_CBC_*` suites.
+  The add-on allowed ECDHE and DHE suites only, so the TLS handshake
+  failed and the station never sent any data.
+- Enforce the server cipher order, so stations that support stronger
+  suites keep using them and the legacy suites are used only by stations
+  that offer nothing else.
+
 ## 0.0.10
 
 - Fix station uploads being silently dropped with nginx status 499
